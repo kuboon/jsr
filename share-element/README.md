@@ -80,6 +80,12 @@ gets. The one rejection that is _not_ treated as a failure is the reader closing
 the share sheet: that is an answer, and copying behind their back would be the
 wrong thing to do.
 
+If the app changes its route while the share sheet is pending, the clipboard
+fallback uses the address selected when the reader pressed **Share**. To check
+what a recipient gets, open the copied address in a
+[separate browser profile](https://cloudbrowser.tv/browser-in-browser#browser-profiles)
+and verify the intended page and fragment.
+
 The X/LINE/Threads URL builders (`xShareUrl`, `lineShareUrl`, `threadsShareUrl`)
 are also exported directly, in case you want to build your own links instead of
 using the row.
