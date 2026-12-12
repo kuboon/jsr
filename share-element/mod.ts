@@ -694,13 +694,14 @@ function buildElementClass(): new () => ShareButtonsElement {
       icon: Icon,
       label: string,
     ): Promise<void> {
+      const url = this.#shareUrl();
       try {
-        await navigator.share({ url: this.#shareUrl() });
+        await navigator.share({ url });
         return;
       } catch (error) {
         if (isAbortError(error)) return;
       }
-      await this.#copy(button, icon, label);
+      await this.#copy(button, icon, label, url);
     }
 
     /**
@@ -713,14 +714,16 @@ function buildElementClass(): new () => ShareButtonsElement {
      * @param button The button that was pressed, which reports what happened
      * @param icon That button's own glyph, to go back to
      * @param label That button's own name, to go back to
+     * @param url The address selected by this action, which a pending share attempt may pass in
      */
     async #copy(
       button: HTMLButtonElement,
       icon: Icon,
       label: string,
+      url = this.#shareUrl(),
     ): Promise<void> {
       try {
-        await navigator.clipboard.writeText(this.#shareUrl());
+        await navigator.clipboard.writeText(url);
         this.#flash(button, "copied", icon, label);
       } catch {
         this.#flash(button, "copyFailed", icon, label);
